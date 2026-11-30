@@ -14,8 +14,8 @@ Educational and operational support for advisors; not investment, legal, or tax 
 | :---- | :---- |
 | `/onboarding` | Guided first-run setup: learns the advisor's firm, priorities, and tech stack, then connects their tools and runs a sample demo. |
 | `/pre-meeting` | Builds a client review prep doc \- snapshot, relationship signals, open items, portfolio review, planning topics, agenda, talking points. |
-| `/post-meeting` | Turns a meeting artifact or transcript into a CRM note. |
-| `/compliance` | Pre-checks client-facing material against SEC Marketing Rule, antifraud, books-and-records, and Reg BI; produces a findings table, suggested disclosures, and a clean redraft. |
+| `/post-meeting` | Turns a meeting artifact or transcript into a CRM note plus the action items and opportunities it heard, with a research piece's link where one is named; shows them in one batch for approval, writes what's approved, and offers to file the record. |
+| `/compliance` | Pre-checks client-facing material against SEC Marketing Rule, antifraud, books-and-records, and Reg BI; produces a findings table, suggested disclosures, and a clean redraft; asked for a draft, writes it to the checklist's standard and reviews it the same way. |
 | `/prospect-intake` | Normalizes a prospect's statements into a summary, an analyst handoff, and a what-to-expect memo. |
 | `/portfolio-rebalance-review` | Reviews performance, drift vs. IPS or model, and model mapping; drafts a tax-aware rebalance plan for the advisor to evaluate, with alternatives on request, and a memo documenting the advisor’s rationale. |
 | `/alts-brief` | Meeting-ready read on a household's alternative investments, sized against the liquid book. |
@@ -32,6 +32,7 @@ Each skill pulls from whichever connectors are live and falls back to paste/uplo
 | BlackRock | Brings Advisor Center’s portfolio analytics, model portfolios, and investment research resources to advisors through Claude. |
 | Black Diamond | Brings portfolio, performance, holdings and rebalancing data into Claude, so advisors can review their book, spot clients out of tolerance, surface tax loss harvesting opportunities, and generate client reports, tasks and rebalance sessions with their approval. |
 | CAIS | CAIS opens its alternative investment platform to advisors in Claude, so they can query fund data, review manager and fund performance, and see a client's public and private holdings together. |
+| Capital Group | Brings Capital Group’s Insights, Outlooks, Chart Stories, and Practice Lab research into Claude for meeting prep and client conversations, with each piece’s author, publish date, and source link. |
 | Conquest Planning | Conquest brings its Strategic Advice Manager planning engine into Claude so advisors can create new client plans, review and apply strategies, update existing plans and prepare for client meetings all in one place. |
 | Envestnet Tamarac | Brings portfolio and performance reporting, including reconciliation status, from Tamarac into Claude so that advisors can conduct household reviews, drift checks, and meeting prep. |
 | FINNY | FINNY, the growth and prospecting platform, connects Claude to an advisor's campaign results by channel and sequence step, and lets advisors enrich prospect lists from their CRM, or upload new lists directly in Claude. |
