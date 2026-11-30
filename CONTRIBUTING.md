@@ -2,7 +2,9 @@
 
 **This repository is not actively maintained or monitored.** It is published as a reference implementation. Pull requests and issues may not receive a response. The guidance below is for anyone forking or adapting the plugin, and applies to any pull request that does get reviewed.
 
-Everything in this repo is Markdown and JSON.
+Everything in this repo is Markdown and JSON, plus one HTML asset -
+`skills/onboarding/assets/tools-checklist.html`, the source of truth for
+onboarding's tools roster (`skills/onboarding/SKILL.md`).
 
 ## Before your first PR
 
