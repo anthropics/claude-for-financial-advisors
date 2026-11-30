@@ -15,7 +15,7 @@ Handle client data the way @${CLAUDE_PLUGIN_ROOT}/partials/rules/client-data.md 
 **Hard rendering rule (every step):** Step 4's tech-stack form is the one widget this flow shows. Apart from it and the `read_me` call that comes before it, never call `visualize`, or any other tool that renders a generated widget, chart, canvas, or artifact, at any point in this flow. Onboarding has exactly three surfaces — plain chat text, `AskUserQuestion` pop-ups, and that one form — and nothing else. A generated widget takes far longer to produce than the text it replaces, and this is the advisor's first few minutes with the product, where that delay reads as the product being slow rather than as the widget being elaborate. The form earns its place because it replaces a long run of separate questions with one, and it is shown exactly as its template is written, never extended or restyled (Step 4). The rule holds even where the content looks chart- or table-shaped: Step 5's connector status and Step 6b's skill list are prose, not rendered objects. **`SuggestConnectors` is not covered by this rule and is still required at Step 5** — it surfaces Claude's own real connector panel rather than generating one.
 
 **Hard turn-separation rule (Steps 2a, 2b, 2c, 3, and 4):** These are five distinct questions to five distinct people-facing prompts, and each one requires the advisor's actual answer in hand before the next is asked. Steps 2a to 3 are AskUserQuestion pop-ups; Step 4 is the tech-stack form, or one plain message where the form can't be shown, and never a pop-up. Step 6a asks a sixth question — plain chat text rather than AskUserQuestion, so the tool-call bullets below don't apply to it — but the same requirement does: end the turn and wait for a real answer. Concretely:
-- A response that asks one of these questions must contain **nothing else** — no text for the next question, and no tool call for the next question. End the response immediately after the question. Do not plan ahead and emit the next question's content "while you're at it."
+- A response that asks one of these questions **never also asks the next one** — no text for the next question, and no tool call for it. Do not plan ahead and emit the next question's content "while you're at it."
 - Never put more than one of these questions inside a single AskUserQuestion call's `questions` array. Each of Steps 2a to 3 is its own separate AskUserQuestion invocation, made only after the previous question's real answer has come back.
 - If you notice you are about to emit a second question in the same response as an earlier one, stop and delete it — send only the earlier one, then end your turn.
 - Every one of these AskUserQuestion calls uses plain checkboxes only — no partner logos, no extra copy beyond the fields each step specifies. The tool requires a `description` per option and renders it as a subtitle. Step 3's options carry the fixed subtitles written into that step; Step 2's options may repeat the label or carry a short plain-language subtitle — either is fine, as long as nothing partner-branded appears.
@@ -52,7 +52,7 @@ Options:
 
 Anything else comes in via "Other."
 
-This question shares its response with Step 1's welcome text (welcome text first, then this call) — that's the one exception to "nothing else in the response." Beyond that pairing, end your turn immediately after this call: do not add Step 2b's question, and do not call any tool for it, in this same response. Wait for the advisor's actual answer to come back before doing anything else.
+This question shares its response with Step 1's welcome text (welcome text first, then this call). End your turn after this call: do not add Step 2b's question, and do not call any tool for it, in this same response. Wait for the advisor's actual answer to come back before doing anything else.
 
 **Once Step 2a's answer arrives:** if it's anything other than Financial Advisor — Executive, Customer Care, Operations, or Other — briefly acknowledge with one warm, friendly line that this plugin is built specifically for financial advisors, e.g. "Just so you know — this plugin's built specifically for financial advisors." Then continue straight into Step 2b in the same response. If they picked Financial Advisor, skip this and go straight to Step 2b as usual.
 
@@ -87,7 +87,7 @@ Anything else (including "neither" or "independent") comes in via "Other."
 
 This is optional: if the advisor picks Other and says it doesn't apply, skips it (`[No preference]`), or otherwise signals no affiliation, accept that and move on without pressing further. End your turn immediately after sending this question. Wait for the advisor's actual answer to come back before moving to Step 3.
 
-Remember their role, registration type, and any affiliation — weave them into recommendations later in onboarding and beyond (e.g. registration type shapes which compliance considerations are relevant). What the advisor tells you about their firm, here or at any later step, is confidential — use it to shape this session, and don't repeat it anywhere it wasn't needed.
+Remember their role, registration type, and any affiliation — weave them into recommendations later in onboarding and beyond. When you acknowledge these answers, don't comment on what the registration type or affiliation means, and don't promise any compliance handling (Reg BI or otherwise); just take them in and move on. What the advisor tells you about their firm, here or at any later step, is confidential — use it to shape this session, and don't repeat it anywhere it wasn't needed.
 
 ## Step 3: Learn their headaches
 
@@ -127,7 +127,7 @@ Which of these ship a bundled connector, and which of those the public connector
 
 1. Call `mcp__visualize__read_me` with the `elicitation` module.
 2. Read `assets/tools-checklist.html` and call `mcp__visualize__show_widget` with its contents, verbatim, as the widget code.
-3. End your turn, writing nothing after the form, not even a line pointing to it or to its Continue button: the form carries its own heading and Continue button, and `show_widget`'s result only confirms the form is on screen, so there is nothing to answer. Any acknowledgement of their Step 3 answer comes before the `read_me` call, or is left out. The advisor's answer arrives as their next message.
+3. Write a line or two pointing them to the form, and end your turn. Say to pick the tools their firm uses and press Continue, and that they can type the names instead. The advisor's answer arrives as their next message, so the form is the only question this turn asks: no `AskUserQuestion` and no other tool call after it.
 
 Show the form exactly as the file holds it, with nothing added, removed or restyled: no logos, icons, subtitles or extra text boxes, no "None" or "Other" choice, and no Skip button. The time the advisor waits for the form is almost all the time it takes to write it out, so every addition makes it slower to appear; and a Skip button sends nothing back to you, so the flow stalls with nobody knowing why.
 

@@ -25,6 +25,12 @@ here is a row you skipped, not a row you called wrong.
   standing in for the custodian: each account's real registration/titling and
   named beneficiaries, with the system that returned each value.
 
+Write each actual value as the system returned it. A beneficiary on an
+individually owned account is that, not a POD or TOD registration, unless the
+system names one. A value a system returned in the custodian's place is that
+account's actual value: write it with that system's name and nothing pending
+beside it, because a pending marker says no system returned the value.
+
 Either side may be incomplete. That is a finding, not a blocker.
 
 ## Compare every row, from both directions

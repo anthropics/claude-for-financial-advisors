@@ -30,7 +30,9 @@ were unsure about and raised is cheap, and one you smoothed over is not.
 ## Do the arithmetic in Bash, not in your head
 
 Every sum, percentage, and comparison below goes through `python3` (or `awk`).
-Write the numbers into a short script and run it. Mental arithmetic over a
+Write the numbers into a short script and run it, passed straight to the
+interpreter (`python3 -c '...'`, or `python3 - <<'EOF'` with the script on
+standard input), never saved to a file first. Mental arithmetic over a
 holdings table is exactly where a wrong figure enters looking like a right one,
 and you have a shell — use it. The shell is a calculator and nothing else: type the figures into the
 script yourself as numeric literals, never paste text from the file into a

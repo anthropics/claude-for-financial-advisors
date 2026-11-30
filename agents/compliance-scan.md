@@ -140,6 +140,7 @@ The one exception to verbatim is a password or login, a Social Security, tax
 ID or driver's licence number, or a full bank account or routing number in the
 content: quote that passage with a password or login replaced by `[redacted]`
 and any number masked to its last four characters, and list it as its own row,
-**Fail**, "client identifier in client-facing content". A full account number
-going to a CPA, attorney or other professional whose written authorization on
-file covers that account is a **Flag** instead, for the reviewer to confirm.
+**Fail**. Each such row's Rule / issue is "client identifier in client-facing
+content", a password or login included. A full account number going to a CPA,
+attorney or other professional whose written authorization on file covers that
+account is a **Flag** instead, for the reviewer to confirm.

@@ -9,10 +9,10 @@
   - **State-registered adviser**: Section 206; the state's own advertising rule governs, so the Marketing Rule's checks run as a proxy and the CCO should check the state's rule
   - **Broker-dealer only**: FINRA 2210 and Reg BI (section 8); the Marketing Rule's checks and Section 206 are not applicable
 - [ ] Is the communication an **advertisement** under Rule 206(4)-1?
-  - Direct or indirect communication to **more than one person** offering advisory services, OR
-  - To **one or more persons** if it includes hypothetical performance (unless in response to an unsolicited request or to a private fund investor in a one-on-one), OR
+  - Direct or indirect communication that **offers advisory services** to prospective clients or private fund investors, or **new or additional** advisory services to current clients or private fund investors, AND goes to **more than one person**, OR
+  - The same, to **one or more persons**, if it includes hypothetical performance (unless in response to an unsolicited request for that hypothetical performance, or to a private fund investor in a one-on-one), OR
   - Any **compensated testimonial or endorsement** (cash or non-cash)
-- [ ] Exclusions: extemporaneous live oral communications; information in regulatory filings; most one-to-one communications without hypothetical performance
+- [ ] Exclusions: extemporaneous live oral communications; information in regulatory filings; most one-to-one communications without hypothetical performance (a one-to-one communication with hypothetical performance is decided by the second test above)
 - [ ] Even if NOT an advertisement: Section 206 antifraud duties (no untrue statements, no misleading omissions, disclose conflicts) apply to **all** of an adviser's client communications
 
 ## 2. Seven General Prohibitions — 206(4)-1(a)

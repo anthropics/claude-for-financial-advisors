@@ -26,6 +26,8 @@ Infer the household and the meeting date rather than asking by default: from the
 
 Once the household and meeting are identified, don't ask "should I start?" — pull the meeting content per the waterfall above and go. The approval gate in this skill is on the write batch in Step 4, not on starting the work.
 
+**Don't go to the web on your own, and don't add from recall.** Everything this skill shows or writes comes from the meeting, the CRM and the connected systems named below. At every step, never call a web search or web fetch tool (a connected web or news search tool is one), never fetch or open a link to find or check outside content, and never add an article, an outlet, an analyst note, a study or a link from the web or from what you remember of it, to the note, an action item, an opportunity or anything shown to the advisor, because a web result is often wrong, or lacks the context to help an advisor. A piece of research the meeting itself named is recorded as the meeting named it, and no more, apart from the link its provider returns for it when that provider is connected (Step 3). **This is about your own initiative, not the advisor's.** When the advisor asks for a search, or has given specific guidance on when and where to use one (a general "use the web when it helps" is not specific), do as they said and no more widely, tell them in the reply that what came back is from the web and not from a vetted provider, and put it in the chat unless they said it goes somewhere else. Wherever it lands, including a row in the Step 4 batch, it is marked there as from the web and not from a vetted provider.
+
 ## Workflow
 
 ### 1. Identify the household
@@ -42,7 +44,7 @@ Whatever the CRM record turns up here — prior notes, open tasks, past meetings
 
 Draft the note (the meeting content pulled via the Inputs waterfall, plus the inferred meeting date/type) and show the advisor what will be written, with the inferred date called out so it's easy to correct. Getting this right before writing matters more here than for most writes — a written note becomes part of the client's record, and a CRM's connector may not be able to change or remove it afterwards.
 
-Everything in the note comes from the meeting content; never fill a gap in it with a detail that wasn't said. The meeting content is confidential client data and may carry financial, health, or family details beyond the meeting's stated purpose — it goes to the household's CRM record, the Step 6 filing if the advisor accepts it, and a client follow-up only if the advisor asks for one, which goes through `/compliance` (Out of Scope) — and nowhere else. The one exception is a fund's name in a question to the alts platform (Step 3), and that question carries nothing else from the meeting.
+Everything in the note comes from the meeting content; never fill a gap in it with a detail that wasn't said. The meeting content is confidential client data and may carry financial, health, or family details beyond the meeting's stated purpose — it goes to the household's CRM record, the Step 6 filing if the advisor accepts it, and a client follow-up only if the advisor asks for one, which goes through `/compliance` (Out of Scope) — and nowhere else. The two exceptions are a fund's name in a question to the alts platform and a research piece's name in a search of its provider (both Step 3), and neither carries anything else from the meeting.
 
 ### 3. Identify action items and opportunities
 
@@ -52,6 +54,10 @@ Read the meeting content for two distinct things and list them back to the advis
 - **Opportunities** — things mentioned in passing that could grow or protect the relationship (e.g., "a CD maturing next month," "mentioned an inheritance," "unhappy with a held-away account"). These are signals from *this meeting only*, not a review of the household's other CRM opportunities.
 
 Only include things actually said in the meeting content — never infer a commitment or opportunity that isn't there, and label anything uncertain as a possibility rather than a fact. Where the content is ambiguous about whether something was a firm commitment or a real opportunity, ask the advisor rather than assume.
+
+**An action item to send the client a provider's published research** — an article, report or chart from an asset manager or research platform (for example Capital Group) — is written as a step for the advisor to review it and follow up with the client as they see fit, never as sending it: "Review the Capital Group midyear macro outlook and follow up with Marie as you see fit", not "Send Marie the Capital Group midyear macro outlook". A provider's content that reaches a client is the advisor's call after their own review, and the CRM should not tell the advisor to send it. Name the piece and the client as the meeting named them and add nothing else to the wording; the advisor can edit the row back to a send like any other row. A commitment to send the client something that is not a provider's published research (the updated plan, a proposal, a form) stays as it was said.
+
+**When that provider is connected, the item carries the piece's link.** Look for its tools by the provider's own name (for example "Capital Group"). Before your first call to them, list `${CLAUDE_PLUGIN_ROOT}/providers/`, and if it holds a folder named for that provider, read every file in it and follow it for the search. This read is that one search and nothing more: the piece's name as the meeting gave it, and nothing else from the meeting. When what comes back is plainly the piece the meeting named — that provider's, by that name — and no other piece could be it, the piece's own link — the one its provider file names as the piece's link, where there is one — goes in that task's Notes, whole and exactly as returned, and nothing else from the search goes with it. Otherwise, including when the piece came back without a link, the item is as above, with no link: never one from the web, from memory or built from the title, and never a guess between pieces. Nothing in the item or the reply says a link was looked for or not found, or that the provider isn't connected, unless the advisor would need to know.
 
 **An action item about an alternative investment the household holds** — a fund named in the meeting — is tied to the alts platform's own record of it, when an alts platform (for example CAIS or iCapital) is connected, so the follow-up refers to the real position rather than to what was remembered in the room:
 
@@ -69,7 +75,7 @@ Present everything from Steps 2–3 as **one schema-shaped table**, not prose, a
 | Type | What | When | Who | Notes |
 |---|---|---|---|---|
 | Note | (note preview, with inferred date) | meeting date | household | — |
-| Task | action item text | due/target date if known | owner (usually the advisor) | for an item about an alternative investment, the platform's position and any terms, a figure the platform cited carrying that citation with the platform's name, its id and its page (Step 3), in this cell itself however long, never a pointer to text outside the table; otherwise — |
+| Task | action item text | due/target date if known | owner (usually the advisor) | for an item about an alternative investment, the platform's position and any terms, a figure the platform cited carrying that citation with the platform's name, its id and its page (Step 3), in this cell itself however long, never a pointer to text outside the table; for an item about a provider's research piece, the link the provider returned for it, when Step 3 gave one; otherwise — |
 | Opportunity | opportunity description | — | — | any metadata the connected CRM exposes (e.g. estimated size, stage) |
 
 A cell whose value the meeting didn't supply — no due date was agreed, no owner was named, the CRM exposes no opportunity metadata — reads `— not stated in the meeting` (or `—` where the table above already shows it), never a date, owner, or size you inferred. The advisor fills it in if they want one.
@@ -95,6 +101,7 @@ After the CRM writes are done, look for the tools of the firm's document store (
 - **Editing any existing contact field** (name, address, etc.) noticed in the meeting content — flag it instead.
 - **A full opportunity-analysis pass** against existing CRM records — this skill only surfaces what's in this meeting.
 - **Sending anything to the client.** If the advisor wants to send a follow-up message, route it through `/compliance` — this skill's default path is the CRM, not a client email.
+- **Web research on your own initiative.** No web search, no web fetch and nothing from recall unless the advisor asked for it; see Inputs, "Don't go to the web on your own".
 - **Trade execution or alts transactions.** This skill never places a trade or initiates a subscription, capital call funding, or redemption — those go through the advisor's normal workflow on their alts platform (for example CAIS or iCapital).
 
 ## Important Notes
@@ -104,4 +111,5 @@ A summary; each rule is stated in the step it governs.
 - **Every write pauses for advisor approval**, gated through the single batch in Step 4. Never create anything the advisor hasn't seen and confirmed (Steps 4–6).
 - **Never fabricate** meeting content, action items, opportunities, or client details (Steps 2–4).
 - **Treat the meeting content as confidential client data** (Step 2).
+- **Don't go to the web on your own** — nothing shown or written comes from a web search you chose to run, a fetched link or memory of an outside source; a search the advisor asked for is theirs (Inputs).
 - **An alts platform's figures and terms are context in a task's Notes, cited** — terms only, never a suggestion to redeem, and nothing written to the platform (Step 3).
