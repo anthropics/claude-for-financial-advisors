@@ -1,11 +1,14 @@
 ---
 name: prospect-intake
-description: Start a new prospect's intake, with or without their files in hand — a request naming a new prospect and attaching no documents is a normal starting point, because Step 1 searches the connected tools or asks the advisor to upload. Cleans and normalizes their account files (statements, exports, screenshots) into a consolidated view, then hands back a plain-English prospect summary, a detailed analyst handoff the full proposal gets built from, and a friendly "what to expect" memo, offered as an email draft on approval. Does not produce the proposal, recommend an allocation, or quote fees. Triggers on "prospect intake", "/prospect-intake", "new prospect intake", "clean up [prospect]'s statements", "process [prospect]'s files", "what to expect note for [prospect]" — and on how an advisor raises a new prospect before any file exists: "I met with a potential client/customer", "[name] is interested in becoming a client", "I have a new prospect", "how should I proceed with [name]".
+description: >-
+  Start a new prospect's intake, with or without their files in hand — a request naming a new prospect and attaching no documents is a normal starting point, because Step 1 searches the connected tools or asks the advisor to upload. Cleans and normalizes their account files (statements, exports, screenshots) into a consolidated view, then hands back a plain-English prospect summary, a detailed analyst handoff the full proposal gets built from, and a friendly "what to expect" memo, offered as an email draft on approval. Does not produce the proposal, recommend an allocation, or quote fees. Triggers on "prospect intake", "/prospect-intake", "new prospect intake", "clean up [prospect]'s statements", "process [prospect]'s files", "what to expect note for [prospect]" — and on how an advisor raises a new prospect before any file exists: "I met with a potential client/customer", "[name] is interested in becoming a client", "I have a new prospect", "how should I proceed with [name]".
 ---
 
 # Prospect Intake
 
 Turn the pile of statements a prospect hands over into something usable — a clean summary they can read, a clean handoff the analyst team can build a full proposal from, and a warm note that keeps the prospect engaged while that happens.
+
+Handle client data the way @${CLAUDE_PLUGIN_ROOT}/partials/rules/client-data.md says.
 
 This skill is the **intake step**, not the proposal itself. The full investment proposal (proposed allocation, expected outcomes, fees, transition plan) is built by the firm's analysts from the detailed handoff this skill produces — it is not generated here.
 
@@ -58,7 +61,7 @@ Never fabricate a figure that isn't legible or present — mark it "— not show
 
 ## Step 3: The Three Outputs
 
-Write each as its own markdown file, clearly labeled — the prospect summary (A), the analyst handoff (B) and the what-to-expect memo (C) — using the templates in this skill's `templates/` folder as the skeleton. Fill every field; where data wasn't shown on any file provided, mark it "— not shown on file provided" rather than leaving it blank silently.
+Write each as its own markdown file in the working folder, under these names — the prospect summary (A) as `prospect-summary.md`, the analyst handoff (B) as `analyst-handoff.md` and the what-to-expect memo (C) as `what-to-expect.md`. Never replace another prospect's or an earlier intake's files: if any of the three names is already there, add the first number free for all three before `.md` — `prospect-summary-2.md`, `analyst-handoff-2.md`, `what-to-expect-2.md`, then `-3` — and use the names as you wrote them from here on, compliance's files included (`prospect-summary-2-compliance-redraft.md`). Read each output's template in this skill's `templates/` folder before you write that output. The template is its skeleton: keep its section headings and line labels as written. Fill every field; where data wasn't shown on any file provided, mark it "— not shown on file provided" rather than leaving it blank silently.
 
 **Inferred vs. Read applies to every figure in all three outputs**, not just the Analyst Handoff below — any number in the Prospect Summary or What-to-Expect memo that was computed, assumed, or taken from a prior conversation rather than read directly off a file needs the same flag.
 
@@ -86,9 +89,9 @@ Template: `templates/what-to-expect-template.md`. Brief, friendly, prospect-faci
 
 Run **/compliance** on outputs **A (Prospect Summary)** and **C (What-to-Expect Memo)** — both are prospect-facing and fall under the same marketing/antifraud rules as client communications.
 
-**Finish the review before you hand anything back.** /compliance writes two files per document it reviews — `<slug>-compliance-analysis.md` and `<slug>-compliance-redraft.md`. Until both exist for **both** A and C, the review has not happened yet and the intake is not done. A clean review still writes a redraft, so "nothing needed changing" is not a reason for the file to be missing. Nothing here runs in the background: if you are waiting on a scan, it has already come back and the remaining markup is yours to write.
+**Finish the review before you hand anything back.** /compliance writes two files per document it reviews, named from the document's file — `prospect-summary-compliance-analysis.md` and `prospect-summary-compliance-redraft.md` for A, `what-to-expect-compliance-analysis.md` and `what-to-expect-compliance-redraft.md` for C. Until both exist for **both** A and C, the review has not happened yet and the intake is not done. A clean review still writes a redraft, so "nothing needed changing" is not a reason for the file to be missing. Nothing here runs in the background: if you are waiting on a scan, it has already come back and the remaining markup is yours to write.
 
-**From here on, A and C mean the redrafts.** When you hand the documents back, list them for attaching, or offer to send them, name `<slug>-compliance-redraft.md` — never the original draft. If you show the advisor a list of files, say which one goes to the prospect; an undifferentiated list with the original and the redraft side by side is how the pre-compliance draft gets sent by mistake.
+**From here on, A and C mean the redrafts.** When you hand the documents back, list them for attaching, or offer to send them, name the redrafts, `prospect-summary-compliance-redraft.md` and `what-to-expect-compliance-redraft.md` — never the original draft. If you show the advisor a list of files, say which one goes to the prospect; an undifferentiated list with the original and the redraft side by side is how the pre-compliance draft gets sent by mistake.
 
 **Output B (Analyst Handoff) stays internal and does not go through /compliance** — it's not prospect-facing.
 
@@ -100,7 +103,7 @@ If the advisor chose to upload in Step 1, first look for a CRM's tools the way S
 
 If email is connected (for example @${CLAUDE_PLUGIN_ROOT}/partials/connectors/email-examples.md), offer to send the compliance-reviewed version of C to the prospect: draft the message (subject and body) and show the advisor the full draft before anything goes out. Only send after they explicitly approve it — never send automatically, and never send the pre-compliance draft.
 
-If email isn't connected, or the advisor would rather send it themselves, hand back C's compliance redraft (`<slug>-compliance-redraft.md`) instead — this step is optional, not required.
+If email isn't connected, or the advisor would rather send it themselves, hand back C's compliance redraft (`what-to-expect-compliance-redraft.md`) instead — this step is optional, not required.
 
 ## Output
 

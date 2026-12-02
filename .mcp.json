@@ -147,6 +147,10 @@
     "55ip": {
       "type": "http",
       "url": "https://mcp.55-ip.com/proposal-generation-mcp/mcp"
+    },
+    "capital-group": {
+      "type": "http",
+      "url": "https://mcp.capitalgroup.com/mcp"
     }
   }
 }

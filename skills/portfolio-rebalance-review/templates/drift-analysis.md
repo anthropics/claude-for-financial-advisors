@@ -11,6 +11,7 @@
 - **Household total:** [$ amount] — [how it reconciles: every account and asset-class subtotal ties to it, or which ones do not and by how much]
 - **View:** [with or without fund lookthrough, and what that changes in the figures below — or "not applicable"]
 - **Analytics subject:** [the saved portfolio the analytics read — name and date — or omit when the analytics pass did not run]
+- **Performance:** [QTD, YTD, 1yr and 3yr net of fees against the assigned benchmark, as the source states them, a report the advisor uploaded or pasted included — "— pending assigned benchmark" in place of a benchmark return the source does not tie to this household — or "— pending [system]" when nothing connected or supplied gives performance]
 - **Figures computed on:** [$ total, and what it excludes: any position proxied or left out at the advisor's direction, named, with its value — or omit when nothing was excluded]
 - **Fee basis:** [only when a read carrying the analytics platform's own advisory-fee assumption is included — what that assumption is, and how it differs from the net-of-fees performance above. Omit otherwise.]
 - **Reference:** [IPS dated [date] | assigned model [name], as of [date] | target bands the advisor supplied — no IPS on file | advisor-selected illustrative model [name] — not a client IPS | stated tolerance captured [date] by [the meeting-intelligence tool or CRM], quoted: "[as stated]" — context only, no within/outside computed from it | stated numeric tolerance captured [date]: "[as stated]" | no stated reference on file] — *every figure below names its reference in exactly this form.*
@@ -57,6 +58,8 @@
 
 ## Draft Rebalance Plan
 [Full rebalance prep only — Step 4's plan table and totals. Omit this section on an analysis-only pass.]
+
+**Tax-advantaged accounts first:** [yes | the household has none]
 
 ## Before / After
 [Full rebalance prep only, directly after the draft plan — omit this section on an analysis-only pass.]
